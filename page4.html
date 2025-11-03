@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nakhla - Job</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(to bottom right, #e8f5e9, #f1f8e9);
+      font-family: "Cairo", "Segoe UI", Arial, sans-serif;
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 15px;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    .container {
+      background: white;
+      padding: 30px 25px;
+      border-radius: 20px;
+      box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      max-width: 380px;
+    }
+
+    h2 {
+      color: #2e7d32;
+      margin-bottom: 25px;
+      font-size: 1.4em;
+    }
+
+    button {
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      padding: 15px 0;
+      font-size: 1.1em;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: 0.3s;
+      width: 100%;
+      margin: 10px 0;
+    }
+
+    button:hover {
+      background-color: #388E3C;
+      transform: scale(1.03);
+    }
+
+    @media (max-width: 480px) {
+      h2 {
+        font-size: 1.2em;
+      }
+      button {
+        font-size: 1em;
+        padding: 12px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2 id="jobTitle"></h2>
+    <button onclick="selectJob('Organizer')" id="orgBtn"></button>
+    <button onclick="selectJob('Guard')" id="guardBtn"></button>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // ✅ تحديد اللغة من localStorage
+      let lang = localStorage.getItem("lang");
+      if (!lang) {
+        lang = "ar";
+        localStorage.setItem("lang", "ar");
+      }
+
+      // ✅ ضبط الاتجاه
+      document.documentElement.lang = lang;
+      document.documentElement.dir = (lang === "ar") ? "rtl" : "ltr";
+
+      // ✅ النصوص باللغتين
+      const t = {
+        ar: {
+          title: "اختر الوظيفة",
+          organizer: "منظم",
+          guard: "حارس"
+        },
+        en: {
+          title: "Select your role",
+          organizer: "Organizer",
+          guard: "Guard"
+        }
+      };
+
+      // ✅ تطبيق النصوص
+      const text = t[lang];
+      document.getElementById("jobTitle").textContent = text.title;
+      document.getElementById("orgBtn").textContent = text.organizer;
+      document.getElementById("guardBtn").textContent = text.guard;
+    });
+
+    function selectJob(role) {
+      // حفظ الوظيفة المختارة
+      const lang = localStorage.getItem("lang") || "ar";
+      let data = JSON.parse(localStorage.getItem("userData")) || {};
+      data.job = (role === "Organizer")
+        ? (lang === "ar" ? "منظم" : "Organizer")
+        : (lang === "ar" ? "حارس" : "Guard");
+
+      localStorage.setItem("userData", JSON.stringify(data));
+
+      // الانتقال للصفحة التالية
+      window.location.href = "page5.html";
+    }
+  </script>
+</body>
+</html>

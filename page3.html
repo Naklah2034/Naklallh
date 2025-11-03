@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nakhla - Nationality</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(to bottom right, #e8f5e9, #f1f8e9);
+      font-family: "Cairo", "Segoe UI", Arial, sans-serif;
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 15px;
+    }
+
+    .container {
+      background: white;
+      text-align: center;
+      padding: 30px 25px;
+      border-radius: 20px;
+      box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      max-width: 380px;
+    }
+
+    h2 {
+      color: #2e7d32;
+      margin-bottom: 20px;
+      font-size: 1.3em;
+    }
+
+    select {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      font-size: 1em;
+      outline: none;
+      transition: 0.3s;
+      margin-bottom: 15px;
+      background-color: #f9fff9;
+    }
+
+    select:focus {
+      border-color: #4CAF50;
+      box-shadow: 0 0 5px rgba(76,175,80,0.4);
+    }
+
+    button {
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      padding: 12px;
+      font-size: 1em;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+      margin-top: 10px;
+      width: 100%;
+    }
+
+    button:hover {
+      background-color: #388E3C;
+      transform: scale(1.03);
+    }
+
+    @media (max-width: 480px) {
+      h2 { font-size: 1.2em; }
+      select { font-size: 0.9em; }
+      button { font-size: 0.95em; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2 id="title"></h2>
+
+    <select id="nationality" onchange="resetCity()"></select>
+
+    <h2 id="cityTitle" style="margin-top:10px;"></h2>
+    <select id="city"></select>
+
+    <button onclick="saveNationality()" id="nextBtn"></button>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const lang = localStorage.getItem("lang") || "ar";
+      document.documentElement.lang = lang;
+      document.body.dir = lang === "ar" ? "rtl" : "ltr";
+
+      const t = {
+        ar: {
+          title: "اختر جنسيتك ومدينتك",
+          cityTitle: "اختر مدينتك",
+          next: "التالي",
+          alert: "الرجاء اختيار الجنسية والمدينة",
+          nationalities: [
+            "السعودية","مصر","الأردن","السودان","سوريا","فلسطين","اليمن",
+            "الإمارات","الكويت","قطر","البحرين","لبنان","الهند","باكستان",
+            "بنغلاديش","الفلبين","أخرى"
+          ],
+          cities: [
+            "الرياض","جدة","الدمام","مكة","المدينة","الطائف",
+            "أبها","تبوك","حائل","نجران","الخبر","جيزان"
+          ]
+        },
+        en: {
+          title: "Select your nationality and city",
+          cityTitle: "Select your city",
+          next: "Next",
+          alert: "Please select both nationality and city",
+          nationalities: [
+            "Saudi Arabia","Egypt","Jordan","Sudan","Syria","Palestine","Yemen",
+            "UAE","Kuwait","Qatar","Bahrain","Lebanon","India","Pakistan",
+            "Bangladesh","Philippines","Other"
+          ],
+          cities: [
+            "Riyadh","Jeddah","Dammam","Makkah","Medina","Taif",
+            "Abha","Tabuk","Hail","Najran","Al Khobar","Jizan"
+          ]
+        }
+      };
+
+      const text = t[lang];
+
+      document.getElementById("title").textContent = text.title;
+      document.getElementById("cityTitle").textContent = text.cityTitle;
+      document.getElementById("nextBtn").textContent = text.next;
+
+      const nationalitySelect = document.getElementById("nationality");
+      const citySelect = document.getElementById("city");
+
+      nationalitySelect.innerHTML = `<option value="" disabled selected>${lang === "ar" ? "اختر الجنسية" : "Select nationality"}</option>`;
+      text.nationalities.forEach(n => {
+        nationalitySelect.innerHTML += `<option value="${n}">${n}</option>`;
+      });
+
+      citySelect.innerHTML = `<option value="" disabled selected>${lang === "ar" ? "اختر المدينة" : "Select city"}</option>`;
+      text.cities.forEach(c => {
+        citySelect.innerHTML += `<option value="${c}">${c}</option>`;
+      });
+    });
+
+    function resetCity() {
+      document.getElementById("city").selectedIndex = 0;
+    }
+
+    function saveNationality() {
+      const lang = localStorage.getItem("lang") || "ar";
+      const alertMsg = lang === "ar"
+        ? "الرجاء اختيار الجنسية والمدينة"
+        : "Please select both nationality and city";
+
+      const nationality = document.getElementById("nationality").value;
+      const city = document.getElementById("city").value;
+
+      if (!nationality || !city) {
+        alert(alertMsg);
+        return;
+      }
+
+      // استرجاع آخر مستخدم وتحديث بياناته
+      const allData = JSON.parse(localStorage.getItem("allUsers")) || [];
+      if (allData.length > 0) {
+        allData[allData.length - 1].nationality = nationality;
+        allData[allData.length - 1].city = city;
+      } else {
+        allData.push({ nationality, city });
+      }
+
+      localStorage.setItem("allUsers", JSON.stringify(allData));
+      window.location.href = "page4.html";
+    }
+  </script>
+</body>
+</html>
